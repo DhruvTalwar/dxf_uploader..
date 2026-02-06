@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Uploading...</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Uploading Files…</h1>
+    <p>Please wait</p>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <p id="timer">5 seconds remaining</p>
+</div>
+
+<script>
+let timeLeft = 5;
+const timer = document.getElementById("timer");
+const progress = document.getElementById("progress");
+
+const interval = setInterval(() => {
+    timeLeft--;
+    progress.style.width = ((5 - timeLeft) / 5) * 100 + "%";
+    timer.innerText = timeLeft + " seconds remaining";
+
+    if (timeLeft <= 0) {
+        clearInterval(interval);
+        window.location.replace("/ready/{{ dxf }}/{{ excel }}");
+    }
+}, 1000);
+
+/* If page is reloaded or accessed directly, go to home */
+if (performance.getEntriesByType("navigation")[0].type === "reload") {
+    window.location.href = "/";
+}
+</script>
+</body>
+</html>

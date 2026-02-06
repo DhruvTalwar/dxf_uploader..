@@ -1,0 +1,108 @@
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: url("/static/download.jpg") no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* MAIN CARD */
+.container {
+    width: 420px;
+    max-width: 90%;
+    padding: 30px 28px;
+    background: rgba(0, 0, 0, 0.75);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+}
+
+/* HEADINGS */
+h1 {
+    margin-bottom: 24px;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+/* FILE SECTION */
+.file-box {
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+/* BUTTON-LIKE LABEL */
+.choose-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    text-align: center;
+    background: black;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.choose-btn:hover {
+    background: white;
+    color: black;
+}
+
+/* FILE NAME */
+.file-name {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #d0d0d0;
+    word-break: break-all;
+}
+
+/* UPLOAD BUTTON */
+.upload-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    background: black;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-btn:hover:not(:disabled) {
+    background: white;
+    color: black;
+}
+
+.upload-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* PROGRESS BAR (OTHER PAGES) */
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #444;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: white;
+    transition: width 1s linear;
+}

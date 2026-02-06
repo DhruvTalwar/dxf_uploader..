@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Files</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Upload DXF & Excel</h1>
+
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+
+        <!-- DXF -->
+        <div class="file-box">
+            <label for="dxfInput" class="choose-btn">Choose DXF File</label>
+            <input type="file" name="dxf" id="dxfInput" accept=".dxf" hidden>
+            <div class="file-name" id="dxfName">No DXF selected</div>
+        </div>
+
+        <!-- EXCEL -->
+        <div class="file-box">
+            <label for="excelInput" class="choose-btn">Choose Excel File</label>
+            <input type="file" name="excel" id="excelInput" accept=".xls,.xlsx" hidden>
+            <div class="file-name" id="excelName">No Excel selected</div>
+        </div>
+
+        <button type="submit" class="upload-btn" id="uploadBtn" disabled>
+            Upload Files
+        </button>
+    </form>
+</div>
+
+<script>
+const dxfInput = document.getElementById("dxfInput");
+const excelInput = document.getElementById("excelInput");
+const uploadBtn = document.getElementById("uploadBtn");
+
+dxfInput.addEventListener("change", () => {
+    document.getElementById("dxfName").innerText =
+        dxfInput.files.length ? dxfInput.files[0].name : "No DXF selected";
+    checkReady();
+});
+
+excelInput.addEventListener("change", () => {
+    document.getElementById("excelName").innerText =
+        excelInput.files.length ? excelInput.files[0].name : "No Excel selected";
+    checkReady();
+});
+
+function checkReady() {
+    uploadBtn.disabled = !(dxfInput.files.length && excelInput.files.length);
+}
+</script>
+
+</body>
+</html>
